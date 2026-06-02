@@ -123,6 +123,9 @@ virStorageBackendDriversRegister(bool allbackends G_GNUC_UNUSED)
 #if WITH_STORAGE_DISK
     VIR_STORAGE_BACKEND_REGISTER(virStorageBackendDiskRegister, "disk");
 #endif
+#if WITH_STORAGE_RAWSTOR
+    VIR_STORAGE_BACKEND_REGISTER(virStorageBackendRawstorRegister, "rawstor");
+#endif
 #if WITH_STORAGE_RBD
     VIR_STORAGE_BACKEND_REGISTER(virStorageBackendRBDRegister, "rbd");
 #endif

@@ -55,7 +55,7 @@ VIR_ENUM_IMPL(virStoragePool,
               "dir", "fs", "netfs",
               "logical", "disk", "iscsi",
               "iscsi-direct", "scsi", "mpath",
-              "rbd", "sheepdog", "gluster",
+              "rawstor", "rbd", "sheepdog", "gluster",
               "zfs", "vstorage",
 );
 
@@ -229,6 +229,13 @@ static virStoragePoolTypeInfo poolTypeInfo[] = {
      .poolOptions = {
          .flags = (VIR_STORAGE_POOL_SOURCE_ADAPTER),
      },
+    },
+    {.poolType = VIR_STORAGE_POOL_RAWSTOR,
+     .poolOptions = {
+         .flags = (VIR_STORAGE_POOL_SOURCE_HOST |
+                   VIR_STORAGE_POOL_SOURCE_NETWORK |
+                   VIR_STORAGE_POOL_SOURCE_NAME),
+      }
     },
     {.poolType = VIR_STORAGE_POOL_RBD,
      .poolOptions = {

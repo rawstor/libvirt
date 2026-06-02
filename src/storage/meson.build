@@ -43,6 +43,10 @@ storage_backend_mpath_sources = [
   'storage_backend_mpath.c',
 ]
 
+storage_backend_rawstor_sources = [
+  'storage_backend_rawstor.c',
+]
+
 storage_backend_rbd_sources = [
   'storage_backend_rbd.c',
 ]
@@ -208,6 +212,19 @@ if conf.has('WITH_STORAGE_MPATH')
     ],
     'deps': [
       devmapper_dep
+    ],
+    'install_dir': storage_backend_install_dir,
+  }
+endif
+
+if conf.has('WITH_STORAGE_RAWSTOR')
+  virt_modules += {
+    'name': 'virt_storage_backend_rawstor',
+    'sources': [
+      files(storage_backend_rawstor_sources),
+    ],
+    'deps': [
+      librawstor_dep
     ],
     'install_dir': storage_backend_install_dir,
   }
