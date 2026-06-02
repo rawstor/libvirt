@@ -1625,6 +1625,7 @@ storageVolLookupByPathCallback(virStoragePoolObj *obj,
             break;
 
         case VIR_STORAGE_POOL_GLUSTER:
+        case VIR_STORAGE_POOL_RAWSTOR:
         case VIR_STORAGE_POOL_RBD:
         case VIR_STORAGE_POOL_SHEEPDOG:
         case VIR_STORAGE_POOL_ZFS:

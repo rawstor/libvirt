@@ -1113,6 +1113,8 @@ else
   libpcap_dep = dependency('', required: false)
 endif
 
+librawstor_dep = dependency('rawstor', required: get_option('storage_rawstor'))
+
 libssh_version = '0.8.1'
 if conf.has('WITH_REMOTE')
   libssh_dep = dependency('libssh', version: '>=' + libssh_version, required: get_option('libssh'))
@@ -1882,6 +1884,13 @@ if conf.has('WITH_LIBVIRTD')
     error('mpath storage driver is supported only on Linux and you must install libdevmapper')
   endif
 
+  if not get_option('storage_rawstor').disabled() and librawstor_dep.found()
+    use_storage = true
+    conf.set('WITH_STORAGE_RAWSTOR', 1)
+  elif get_option('storage_rawstor').enabled()
+    error('You must install the librawstor library & headers to compile libvirt')
+  endif
+
   if not get_option('storage_rbd').disabled() and rbd_dep.found()
     use_storage = true
     conf.set('WITH_STORAGE_RBD', 1)
@@ -2273,6 +2282,7 @@ storagedriver_summary = {
   'LVM': conf.has('WITH_STORAGE_LVM'),
   'mpath': conf.has('WITH_STORAGE_MPATH'),
   'NetFS': conf.has('WITH_STORAGE_FS'),
+  'Rawstor': conf.has('WITH_STORAGE_RAWSTOR'),
   'RBD': conf.has('WITH_STORAGE_RBD'),
   'SCSI': conf.has('WITH_STORAGE_SCSI'),
   'Virtuozzo storage': conf.has('WITH_STORAGE_VSTORAGE'),
@@ -2312,6 +2322,7 @@ libs_summary = {
   'libnl': libnl_dep,
   'libparted': libparted_dep,
   'libpcap': libpcap_dep,
+  'librawstor': librawstor_dep,
   'libssh': libssh_dep,
   'libssh2': libssh2_dep,
   'libutil': libutil_dep,

@@ -1172,6 +1172,9 @@ cmdPoolList(vshControl *ctl, const vshCmd *cmd G_GNUC_UNUSED)
             case VIR_STORAGE_POOL_MPATH:
                 flags |= VIR_CONNECT_LIST_STORAGE_POOLS_MPATH;
                 break;
+            case VIR_STORAGE_POOL_RAWSTOR:
+                flags |= VIR_CONNECT_LIST_STORAGE_POOLS_RAWSTOR;
+                break;
             case VIR_STORAGE_POOL_RBD:
                 flags |= VIR_CONNECT_LIST_STORAGE_POOLS_RBD;
                 break;
